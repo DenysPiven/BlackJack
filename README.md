@@ -82,6 +82,8 @@ node sim/simulate.js 2000000 11 chart ev ev:count
 
 Push the repository to GitHub, then **Settings → Pages → Deploy from a branch → `master` / root**. The site appears at `https://<user>.github.io/<repo>/`.
 
+GitHub Pages caches files for up to 10 minutes. Before each commit run `node tools/stamp.js`: it adds a content hash (`?v=…`) to every CSS/JS link in `index.html`, so a new page never runs with stale assets.
+
 ## Files
 
 ```
@@ -94,5 +96,6 @@ js/game.js, js/advisor.js, js/stats.js tab logic
 js/app.js                              tab router (hash based, no reloads)
 js/ui.js                               shared UI helpers
 sim/simulate.js                        headless simulator
+tools/stamp.js                         cache-busting asset versions for GitHub Pages
 reports/                               simulation report and raw data
 ```

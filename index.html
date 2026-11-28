@@ -7,12 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="img/logo.svg?v=a9a79afb" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css?v=57daabb3" />
+  <!-- Inline so inactive tabs stay hidden even if a stale stylesheet is served. -->
+  <style>[data-view][hidden] { display: none !important; }</style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#table"><img src="img/logo.svg" alt="" width="44" height="44" />Shoe <b>21</b></a>
+    <a class="brand" href="#table"><img src="img/logo.svg?v=a9a79afb" alt="" width="44" height="44" />Shoe <b>21</b></a>
     <nav class="nav">
       <a data-nav="table" class="on" href="#table">Table</a>
       <a data-nav="advisor" href="#advisor" id="advisorLink">Advisor</a>
@@ -237,11 +239,11 @@
     </section>
   </main>
 
-  <script src="js/engine.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/advisor.js"></script>
-  <script src="js/stats.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/engine.js?v=5c486461"></script>
+  <script src="js/ui.js?v=0e04a375"></script>
+  <script src="js/game.js?v=e0f73cf9"></script>
+  <script src="js/advisor.js?v=7eecdced"></script>
+  <script src="js/stats.js?v=7da5c83c"></script>
+  <script src="js/app.js?v=23a5ac63"></script>
 </body>
 </html>
