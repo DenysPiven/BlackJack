@@ -1,0 +1,44 @@
+[
+  {
+    "strategy": "ev",
+    "rounds": 2000000,
+    "net (units)": "-8499.0",
+    "EV / round": "-0.42%",
+    "95% CI": "-0.59% … -0.26%",
+    "SD / round": "1.160",
+    "win / push / lose": "43.37% / 8.62% / 48.01%",
+    "blackjacks": "4.53%",
+    "doubles / round": "0.107",
+    "splits / round": "0.029",
+    "avg wager": "1.136",
+    "time": "30.7s"
+  },
+  {
+    "strategy": "chart",
+    "rounds": 2000000,
+    "net (units)": "-13228.0",
+    "EV / round": "-0.66%",
+    "95% CI": "-0.82% … -0.50%",
+    "SD / round": "1.155",
+    "win / push / lose": "43.27% / 8.70% / 48.03%",
+    "blackjacks": "4.52%",
+    "doubles / round": "0.104",
+    "splits / round": "0.028",
+    "avg wager": "1.132",
+    "time": "3.1s"
+  },
+  {
+    "strategy": "mimic",
+    "rounds": 2000000,
+    "net (units)": "-126157.0",
+    "EV / round": "-6.31%",
+    "95% CI": "-6.44% … -6.17%",
+    "SD / round": "0.977",
+    "win / push / lose": "40.87% / 9.70% / 49.43%",
+    "blackjacks": "4.49%",
+    "doubles / round": "0.000",
+    "splits / round": "0.000",
+    "avg wager": "1.000",
+    "time": "2.8s"
+  }
+]

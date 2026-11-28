@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shoe 21 — Blackjack Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Shoe <b>21</b></a>
+    <nav class="nav">
+      <a class="on" href="index.html">Table</a>
+      <a href="advisor.html" id="advisorLink">Advisor</a>
+      <a href="stats.html">Stats</a>
+    </nav>
+  </header>
+
+  <main class="game">
+    <section class="table">
+      <div class="zone dealer">
+        <div class="zone-label">Dealer <span class="total" id="dealerTotal">–</span></div>
+        <div class="cards" id="dealerCards"></div>
+      </div>
+
+      <div class="arc">Blackjack pays 3 to 2 · Dealer hits soft 17</div>
+      <div class="banner" id="banner"></div>
+
+      <div class="hands" id="hands"></div>
+
+      <div class="controls controls-stack">
+        <div id="betControls">
+          <div class="bet-line">Bankroll <b id="bankroll">1000</b> · Bet <b id="betAmount">0</b></div>
+          <div class="bet-line" id="countHint" style="margin-top:-4px">&nbsp;</div>
+          <div class="chips">
+            <button class="chip" style="--c:#d8d2c2;color:#222" data-chip="5">5</button>
+            <button class="chip" style="--c:#c8322f" data-chip="25">25</button>
+            <button class="chip" style="--c:#1f6f9a" data-chip="100">100</button>
+            <button class="chip" style="--c:#222" data-chip="500">500</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="clearBet">Clear</button>
+            <button class="btn" id="rebet">Rebet</button>
+            <button class="btn" id="countBetBtn">Count bet</button>
+            <button class="btn primary" id="deal">Deal <kbd>␣</kbd></button>
+          </div>
+        </div>
+        <div id="playControls" class="off">
+          <div class="row">
+            <button class="btn a-H" data-act="H">Hit <kbd>H</kbd></button>
+            <button class="btn a-S" data-act="S">Stand <kbd>S</kbd></button>
+            <button class="btn a-D" data-act="D">Double <kbd>D</kbd></button>
+            <button class="btn a-P" data-act="P">Split <kbd>P</kbd></button>
+          </div>
+          <div class="why" id="why"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div>
+        <h3>Autoplay</h3>
+        <label class="switch"><input type="checkbox" id="auto" /> Let the bot play <kbd style="font-family:var(--mono);font-size:10px;opacity:.5">A</kbd></label>
+        <div class="inline" style="margin-top:10px">
+          <div class="seg" id="autoStrategy"><button data-strat="ev" class="on">EV advisor</button><button data-strat="chart">Printed chart</button></div>
+          <div class="seg" id="autoSpeed"><button data-speed="1" class="on">1×</button><button data-speed="0.3">3×</button><button data-speed="0.04">25×</button></div>
+        </div>
+        <div class="inline" style="margin-top:8px">
+          <div class="seg" id="betMode"><button data-betmode="flat" class="on">Flat bet</button><button data-betmode="count">Bet by count</button></div>
+          <div class="seg" id="unitSel"><button data-unit="5">$5</button><button data-unit="25" class="on">$25</button><button data-unit="100">$100</button></div>
+        </div>
+        <div class="ev-note" style="margin-top:8px">Bet by count (Hi-Lo): true count ≤ 1 → 1 unit · 2 → 2 · 3 → 4 · 4 → 6 · 5+ → 8 units.</div>
+        <div class="ev-note" style="margin-top:8px">The bot bets your last bet and plays every decision by the chosen strategy. Watch "Expected vs actual" to see whether the advice holds up over many rounds.</div>
+      </div>
+
+      <div>
+        <h3>Session</h3>
+        <div class="stats">
+          <div class="stat"><div class="v" id="stHands">0</div><div class="k">hands</div></div>
+          <div class="stat"><div class="v" id="stNet">0</div><div class="k">net</div></div>
+          <div class="stat"><div class="v" id="stAcc">–</div><div class="k">best-move rate</div></div>
+          <div class="stat"><div class="v" id="stRc">0</div><div class="k">running count</div></div>
+          <div class="stat"><div class="v" id="stTc">0</div><div class="k">true count</div></div>
+          <div class="stat"><div class="v" id="stShoe">312</div><div class="k">cards left</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Shoe &amp; discard</h3>
+        <div class="shoebar" id="shoebar"></div>
+        <div class="legend" id="shoeLegend" style="flex-wrap:wrap"></div>
+        <table class="ranks" id="ranks"></table>
+        <div class="ev-note" style="margin-top:8px">Used cards go to the discard tray, not back into the shoe. EV and the count use only the cards still in the shoe (the dealer's hidden card counts as unseen). The shoe is reshuffled when the cut card comes out.</div>
+      </div>
+
+      <div>
+        <h3>Advisor</h3>
+        <label class="switch"><input type="checkbox" id="showEv" checked /> Show EV of each move</label>
+        <label class="switch" style="margin-top:8px"><input type="checkbox" id="showHint" /> Highlight best move</label>
+        <div class="empty-note" id="evEmpty" style="margin-top:14px">Place a bet and deal — EV for each move appears here, computed from the cards still in the shoe.</div>
+        <div id="evBox" hidden><div class="ev" id="ev" style="margin-top:14px"></div>
+        <div class="ev-note" id="evNote" style="margin-top:12px"></div></div>
+      </div>
+
+      <div>
+        <h3>Expected vs actual</h3>
+        <div class="stats">
+          <div class="stat"><div class="v" id="stExp">0</div><div class="k">expected by EV</div></div>
+          <div class="stat"><div class="v" id="stAct">0</div><div class="k">actual result</div></div>
+          <div class="stat"><div class="v" id="stLuck">0</div><div class="k">luck</div></div>
+        </div>
+        <svg id="trend" class="trend" viewBox="0 0 300 110" preserveAspectRatio="none"></svg>
+        <div class="legend"><span><i class="sw" style="background:var(--brass)"></i>expected</span><span><i class="sw" style="background:var(--ink)"></i>actual</span></div>
+        <div class="ev-note" style="margin-top:10px">
+          Lost to off-best moves: <b id="stMiss">$0</b><br />
+          Expected = your bet × EV of the move you made (at your first decision of each round). Actual − expected is pure luck of the cards; it shrinks relative to the bets as rounds pile up. Rounds settled by a blackjack have no decision and are left out of both numbers.
+        </div>
+      </div>
+
+      <div>
+        <h3>Round log</h3>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div class="ev-note">
+        <button class="btn" id="resetBank" style="min-height:40px;font-size:14px">Reset bankroll</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
