@@ -70,35 +70,4 @@
       const ahead = Math.round(phi(m / s) * 100);
       return `<td><span class="${m < 0 ? 'neg' : 'pos'}">${usd(m)}</span> <small>± ${usd(s).replace('+', '')}</small><br><small>ahead ${ahead}%</small></td>`;
     }).join('')}</tr>`).join('');
-
-  // ---------- Strategy grid: printed chart vs exact EV ----------
-  const UPS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 1];
-  const HARD = { 8: [5, 3], 9: [5, 4], 10: [6, 4], 11: [6, 5], 12: [10, 2], 13: [10, 3], 14: [10, 4], 15: [10, 5], 16: [10, 6], 17: [10, 7] };
-  const full = BJ.fullCounts(6);
-  const evs = Object.fromEntries(UPS.map((up) => [up, BJ.evaluator(up, BJ.without(full, [up]), { h17: true, das: true })]));
-  const sections = [
-    ['Hard', Object.keys(HARD).map((t) => [t === '8' ? '≤8' : t === '17' ? '17+' : t, HARD[t]])],
-    ['Soft', [2, 3, 4, 5, 6, 7, 8, 9].map((x) => [`A,${x}`, [1, x]])],
-    ['Pairs', [2, 3, 4, 5, 6, 7, 8, 9, 10, 1].map((x) => [`${BJ.valueLabel(x)},${BJ.valueLabel(x)}`, [x, x]])],
-  ];
-  const head = `<tr><th></th>${UPS.map((v) => `<th>${BJ.valueLabel(v)}</th>`).join('')}</tr>`;
-  let html = '';
-  for (const [name, rows] of sections) {
-    html += `<tr class="sec"><th colspan="11">${name}</th></tr>` + head;
-    for (const [label, cards] of rows) {
-      html += `<tr><th>${label}</th>`;
-      for (const up of UPS) {
-        const chart = BJ.chartAction(cards, up);
-        const r = evs[up].analyze(cards, { canDouble: true, canSplit: cards[0] === cards[1] });
-        const val = { H: r.hit, S: r.stand, D: r.double, P: r.split };
-        const diff = chart !== r.best;
-        const title = diff
-          ? `${label} vs ${BJ.valueLabel(up)}: chart ${BJ.ACTION_NAMES[chart]}, EV prefers ${BJ.ACTION_NAMES[r.best]} (+${(r.ranked[0][1] - val[chart]).toFixed(4)} per bet)`
-          : `${label} vs ${BJ.valueLabel(up)}: ${BJ.ACTION_NAMES[chart]} (EV ${(val[chart] >= 0 ? '+' : '') + val[chart].toFixed(3)})`;
-        html += `<td class="${chart}${diff ? ' diff' : ''}" title="${title}" style="cursor:help">${chart}</td>`;
-      }
-      html += '</tr>';
-    }
-  }
-  $('stGrid').innerHTML = html;
 })();

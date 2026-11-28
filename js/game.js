@@ -290,11 +290,8 @@
     document.querySelectorAll('[data-act]').forEach((b) =>
       b.classList.toggle('suggest', !!a && $('showHint').checked && a.r.best === b.dataset.act)
     );
-    const link = $('advisorLink');
-    if (S.dealer[0]) {
-      const pv = (a ? a.values : (S.hands[0]?.cards || []).map((c) => c.value)).join(',');
-      link.href = `#advisor?up=${S.dealer[0].value}&p=${pv}&c=${unseenCounts().slice(1).join(',')}`;
-    }
+    // The Advisor tab in the nav stays independent; only this explicit link hands the live hand over.
+    const handoff = a ? `#advisor?up=${S.dealer[0].value}&p=${a.values.join(',')}&c=${unseenCounts().slice(1).join(',')}` : '#advisor';
     if (a) evShown = true;
     $('evBox').hidden = !show || !evShown;
     $('evEmpty').hidden = !show || evShown;
@@ -303,7 +300,7 @@
     const h = S.hands[S.active];
     evPanel.update(a.r, a.chart,
       `EV is in units of your bet: best move here is worth <b>${money(a.r.ranked[0][1] * h.bet)}</b> on average at $${h.bet}. <a class="link" data-adv>Open in Advisor →</a> (the table keeps its state)`);
-    $('evNote').querySelector('[data-adv]').href = link.href;
+    $('evNote').querySelector('[data-adv]').href = handoff;
   }
   const evPanel = UI.evPanel($('ev'), $('evNote'));
   let evShown = false;
