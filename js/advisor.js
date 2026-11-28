@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const VALUES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 1];
-  const S = { up: 10, hand: [10, 6], decks: 6, h17: true, counts: BJ.fullCounts(6), unseen: false };
+  const S = { up: 10, hand: [], decks: 6, h17: true, counts: BJ.fullCounts(6), unseen: false };
 
   // Load state passed from the table: #advisor?up=10&p=10,6&c=a,2,...,10
   function loadParams(q) {
@@ -61,8 +61,8 @@
     renderDealer(ev.dealer);
 
     if (S.hand.length < 2) {
-      UI.setHTML($('verdict'), '—<small>Waiting for your hand</small>');
-      evPanel.idle(true);
+      UI.setHTML($('verdict'), '<span class="verdict-empty">Pick your cards</span><small>Choose the dealer\'s card and at least two of yours</small>');
+      $('advEv').hidden = $('advEvNote').hidden = true;
     } else {
       const two = S.hand.length === 2;
       const canSplit = two && S.hand[0] === S.hand[1];
@@ -73,6 +73,7 @@
       const edge = r.ranked.length > 1 ? r.ranked[0][1] - r.ranked[1][1] : 0;
       UI.setHTML($('verdict'), `<span style="color:${UI.COLORS[r.best]}">${BJ.ACTION_NAMES[r.best]}</span>
         <small>${label} vs ${BJ.valueLabel(S.up)} · EV ${UI.fmt(r.ranked[0][1])} · ${r.ranked.length > 1 ? `beats ${BJ.ACTION_NAMES[r.ranked[1][0]]} by ${edge.toFixed(3)}` : ''}</small>`);
+      $('advEv').hidden = $('advEvNote').hidden = false;
       evPanel.update(r, chart, 'EV in units of the initial bet. Split math assumes no re-split.');
     }
     renderGrid(rules);

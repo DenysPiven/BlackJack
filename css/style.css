@@ -312,3 +312,5 @@ table.money small { color: var(--muted); }
 .brand { display: inline-flex; align-items: center; gap: 8px; }
 .brand img { display: block; transition: transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .brand:hover img { transform: rotate(-6deg) scale(1.06); }
+.verdict-empty { color: var(--muted); font-size: 0.6em; }
+.ev[hidden], .ev-note[hidden] { display: none; }
