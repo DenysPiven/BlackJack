@@ -293,7 +293,7 @@
     const link = $('advisorLink');
     if (S.dealer[0]) {
       const pv = (a ? a.values : (S.hands[0]?.cards || []).map((c) => c.value)).join(',');
-      link.href = `advisor.html#up=${S.dealer[0].value}&p=${pv}&c=${unseenCounts().slice(1).join(',')}`;
+      link.href = `#advisor?up=${S.dealer[0].value}&p=${pv}&c=${unseenCounts().slice(1).join(',')}`;
     }
     if (a) evShown = true;
     $('evBox').hidden = !show || !evShown;
@@ -541,6 +541,7 @@
   document.addEventListener('keydown', (e) => {
     // Ignore only text fields; checkboxes/buttons keep focus after a click and must not swallow shortcuts.
     if (e.metaKey || e.ctrlKey || e.altKey || (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox')) return;
+    if (document.querySelector('[data-view="table"]').hidden) return; // shortcuts only on the Table tab
     // Physical key codes, so shortcuts work with any keyboard layout (e.g. Ukrainian).
     const k = /^Key[A-Z]$/.test(e.code) ? e.code.slice(3) : '';
     if (k === 'A') { e.preventDefault(); return setAuto(!S.auto); }

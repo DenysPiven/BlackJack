@@ -2,70 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Shoe 21 — Stats</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <script>location.replace('index.html#stats' + (location.hash.length > 1 ? '?' + location.hash.slice(1) : ''));</script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#stats" /></noscript>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">Shoe <b>21</b></a>
-    <nav class="nav">
-      <a href="index.html">Table</a>
-      <a href="advisor.html">Advisor</a>
-      <a class="on" href="stats.html">Stats</a>
-    </nav>
-  </header>
-
-  <main class="stats-page">
-    <section class="st-hero">
-      <p class="kicker">42 million simulated rounds · 6 decks · dealer hits soft 17</p>
-      <h1>No strategy beats the house <em>by enough to matter.</em></h1>
-      <p class="lede">Perfect play still loses. Only card counting with a bet spread tips the result positive — by half a percent, buried under swings forty times larger.</p>
-    </section>
-
-    <section class="st-block">
-      <h2>Result per round</h2>
-      <p class="lede">Average win or loss per round, in units of the base bet. Whiskers show the 95% confidence interval.</p>
-      <div class="bars" id="bars" role="img" aria-label="Result per round by strategy"></div>
-      <div class="tip" id="tip" hidden></div>
-    </section>
-
-    <section class="st-block">
-      <h2>What it means at $25 a hand</h2>
-      <p class="lede">Expected result, typical swing (one standard deviation) and the chance of being ahead. 1,000 rounds is about 12 hours at a live table.</p>
-      <div class="grid-wrap"><table class="money" id="money"></table></div>
-    </section>
-
-    <section class="st-block">
-      <h2>Strategy chart we verified</h2>
-      <p class="lede">The printed basic strategy for these rules. A dot marks the few cells where the exact EV of a full 6-deck shoe prefers another move; hover a cell for the gap.</p>
-      <div class="grid-wrap"><table class="strat" id="grid"></table></div>
-      <div class="keyline">
-        <span><i style="background:var(--hit)"></i>Hit</span>
-        <span><i style="background:var(--stand)"></i>Stand</span>
-        <span><i style="background:var(--double)"></i>Double</span>
-        <span><i style="background:var(--split)"></i>Split</span>
-        <span><i style="background:#fff"></i>EV prefers another move</span>
-      </div>
-    </section>
-
-    <section class="st-block">
-      <h2>Conclusion</h2>
-      <ul class="takeaways">
-        <li><b>Every flat-bet strategy loses.</b> The printed chart loses 0.68% per round; a computer that remembers every discarded card only trims that to 0.46%.</li>
-        <li><b>Bad play is the expensive part.</b> Copying the dealer loses 6.2% — nine times the chart.</li>
-        <li><b>Only bet sizing flips the sign.</b> Hi-Lo with a 1–8 unit spread makes the EV advisor about +0.5% and the chart break-even.</li>
-        <li><b>The edge drowns in variance.</b> +$125 expected per 1,000 rounds against a ±$1,900 swing: a winning counter is ahead only 53% of the time after a full day at the table.</li>
-        <li><b>Real tables close the door.</b> Online games reshuffle every hand, shuffling machines do the same live, and casinos bar players who spread bets.</li>
-      </ul>
-      <p class="lede">Full numbers, setup and raw data: <a class="link" href="reports/report.md">reports/report.md</a>. Watch it yourself: turn on <a class="link" href="index.html">Let the bot play</a> at 25× and follow "Expected vs actual".</p>
-    </section>
-  </main>
-
-  <script src="js/engine.js"></script>
-  <script src="js/stats.js"></script>
-</body>
+<body></body>
 </html>

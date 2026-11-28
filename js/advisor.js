@@ -3,9 +3,8 @@
   const VALUES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 1];
   const S = { up: 10, hand: [10, 6], decks: 6, h17: true, counts: BJ.fullCounts(6), unseen: false };
 
-  // Load state passed from the table: #up=10&p=10,6&c=a,2,...,10
-  function loadHash() {
-    const q = new URLSearchParams(location.hash.slice(1));
+  // Load state passed from the table: #advisor?up=10&p=10,6&c=a,2,...,10
+  function loadParams(q) {
     if (q.get('up')) S.up = +q.get('up');
     if (q.has('p')) S.hand = q.get('p').split(',').filter(Boolean).map(Number);
     if (q.get('c')) {
@@ -77,7 +76,9 @@
       evPanel.update(r, chart, 'EV in units of the initial bet. Split math assumes no re-split.');
     }
     renderGrid(rules);
-    history.replaceState(null, '', `#up=${S.up}&p=${S.hand.join(',')}` + (S.unseen ? `&c=${S.counts.slice(1).join(',')}` : ''));
+    // Keep the URL shareable while this tab is open (replaceState does not fire hashchange).
+    if (location.hash.startsWith('#advisor'))
+      history.replaceState(null, '', `#advisor?up=${S.up}&p=${S.hand.join(',')}` + (S.unseen ? `&c=${S.counts.slice(1).join(',')}` : ''));
   }
 
   function renderDealer(d) {
@@ -114,9 +115,9 @@
         html += '</tr>';
       }
     }
-    $('grid').innerHTML = html;
+    $('advGrid').innerHTML = html;
   }
-  $('grid').onclick = (e) => {
+  $('advGrid').onclick = (e) => {
     const td = e.target.closest('[data-cell]');
     if (!td) return;
     const [cards, up] = td.dataset.cell.split('|');
@@ -126,8 +127,12 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const evPanel = UI.evPanel($('ev'), $('evNote'));
-  loadHash();
+  const evPanel = UI.evPanel($('advEv'), $('advEvNote'));
+  // The router calls this when the Advisor tab opens with parameters.
+  window.Advisor = { load(q) { loadParams(q); update(); } };
   buildPickers();
+  // Read parameters from the URL before the first render, which rewrites the hash.
+  const [view, query] = location.hash.slice(1).split('?');
+  if (view === 'advisor' && query) loadParams(new URLSearchParams(query));
   update();
 })();

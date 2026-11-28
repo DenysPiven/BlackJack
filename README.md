@@ -4,11 +4,13 @@ A blackjack table in the browser, a best-move advisor that computes exact expect
 
 Static site — plain HTML, CSS and JavaScript, no build step. Works on GitHub Pages as is.
 
-| Page | What it does |
+All three tabs live on one page (`index.html`) and switch without reloading, so a game — even autoplay — keeps running while you look at the other tabs.
+
+| Tab | What it does |
 |---|---|
-| **Table** (`index.html`) | Play blackjack. Live EV of every move, Hi-Lo count, discard tracker, expected-vs-actual chart, autoplay bot. |
-| **Advisor** (`advisor.html`) | Pick the dealer card and your hand — get the best move and the EV of each option, plus a full strategy chart computed for the current shoe. |
-| **Stats** (`stats.html`) | Simulation results for every strategy we tested, in short. |
+| **Table** | Play blackjack. Live EV of every move, Hi-Lo count, discard tracker, expected-vs-actual chart, autoplay bot. |
+| **Advisor** | Pick the dealer card and your hand — get the best move and the EV of each option, plus a full strategy chart computed for the current shoe. |
+| **Stats** | Simulation results for every strategy we tested, in short. |
 
 ## Rules of blackjack (as played here)
 
@@ -83,10 +85,13 @@ Push the repository to GitHub, then **Settings → Pages → Deploy from a branc
 ## Files
 
 ```
-index.html, advisor.html, stats.html   pages
+index.html                             the app: Table, Advisor and Stats tabs
+advisor.html, stats.html               redirects from old links to the tabs
+img/logo.svg                           logo and favicon
 css/style.css                          styles
 js/engine.js                           shoe, hand math, strategy chart, EV engine, Hi-Lo
-js/game.js, js/advisor.js, js/stats.js page logic
+js/game.js, js/advisor.js, js/stats.js tab logic
+js/app.js                              tab router (hash based, no reloads)
 js/ui.js                               shared UI helpers
 sim/simulate.js                        headless simulator
 reports/                               simulation report and raw data

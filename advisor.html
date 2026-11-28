@@ -2,84 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Shoe 21 — Best Move Advisor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Shoe 21 — Advisor</title>
+  <script>location.replace('index.html#advisor' + (location.hash.length > 1 ? '?' + location.hash.slice(1) : ''));</script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#advisor" /></noscript>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html">Shoe <b>21</b></a>
-    <nav class="nav">
-      <a href="index.html">Table</a>
-      <a class="on" href="advisor.html">Advisor</a>
-      <a href="stats.html">Stats</a>
-    </nav>
-  </header>
-
-  <main class="adv">
-    <section class="block" style="gap:22px">
-      <div>
-        <h1>What's the <em>best move?</em></h1>
-        <p class="lede">Pick the dealer's card and your hand. Expected value of every move is computed exactly from the cards left in the shoe — dealer hits soft 17, peeks for blackjack, double after split allowed.</p>
-      </div>
-
-      <div class="block">
-        <span class="lbl">Dealer up-card</span>
-        <div class="picker" id="upPicker"></div>
-      </div>
-
-      <div class="block">
-        <span class="lbl">Your hand — tap to add</span>
-        <div class="picker" id="cardPicker"></div>
-        <div class="inline">
-          <div class="mini-hand" id="handView" style="flex:1"></div>
-          <button class="btn" id="undo" style="min-width:0">Undo</button>
-          <button class="btn" id="clear" style="min-width:0">Clear</button>
-        </div>
-      </div>
-
-      <div class="block">
-        <span class="lbl">Decks in the shoe</span>
-        <div class="seg" id="decks"></div>
-        <p class="ev-note" style="margin:0">The table plays with 6 decks. Fewer decks slightly favour the player.</p>
-        <span class="lbl" style="margin-top:6px">Dealer on soft 17 (Ace + 6)</span>
-        <div class="seg" id="rule"><button data-h17="1" class="on">Hits</button><button data-h17="0">Stands</button></div>
-        <p class="ev-note" style="margin:0">"Hits" (H17) is the table rule and costs the player about 0.2%.</p>
-        <span class="lbl" style="margin-top:6px">Cards remaining by rank (edit for counting)</span>
-        <div class="counts" id="counts"></div>
-        <div class="inline"><button class="btn" id="resetCounts" style="min-height:40px;font-size:14px">Reset to full shoe</button></div>
-      </div>
-    </section>
-
-    <section class="block" style="gap:26px">
-      <div class="verdict" id="verdict"></div>
-      <div>
-        <div class="ev" id="ev"></div>
-        <div class="ev-note" id="evNote" style="margin-top:14px"></div>
-      </div>
-      <div>
-        <span class="lbl" style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Dealer outcome for this up-card</span>
-        <div id="dealerDist" style="margin-top:10px"></div>
-      </div>
-      <div>
-        <span class="lbl" style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Computed strategy for this shoe — tap a cell</span>
-        <div class="grid-wrap" style="margin-top:10px"><table class="strat" id="grid"></table></div>
-        <div class="keyline">
-          <span><i style="background:var(--hit)"></i>Hit</span>
-          <span><i style="background:var(--stand)"></i>Stand</span>
-          <span><i style="background:var(--double)"></i>Double</span>
-          <span><i style="background:var(--split)"></i>Split</span>
-          <span><i style="background:#fff"></i>differs from printed chart</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="js/engine.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/advisor.js"></script>
-</body>
+<body></body>
 </html>

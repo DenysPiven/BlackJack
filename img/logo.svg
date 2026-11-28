@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="spade" d="M0-10C5-4 12 0 12 5c0 4-3.5 6.4-7.4 5.6C2.6 10.2 1.4 9 .7 7.6L2.6 13h-5.2L-.7 7.6C-1.4 9-2.6 10.2-4.6 10.6-8.5 11.4-12 9-12 5c0-5 7-9 12-15z"/>
+  </defs>
+  <!-- King of spades, behind -->
+  <g transform="rotate(-13 22 44)">
+    <rect x="7" y="11" width="29" height="42" rx="4" fill="#f7f2e6" stroke="#06231a" stroke-width="2"/>
+    <text x="10.5" y="23" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#1b1b1b">K</text>
+    <use href="#spade" transform="translate(21.5 36) scale(0.62)" fill="#1b1b1b"/>
+  </g>
+  <!-- Ace of spades, front -->
+  <g transform="rotate(9 42 44)">
+    <rect x="27" y="9" width="30" height="43" rx="4" fill="#f7f2e6" stroke="#e6b94c" stroke-width="2.2"/>
+    <text x="30.5" y="21.5" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#1b1b1b">A</text>
+    <use href="#spade" transform="translate(42 33.5) scale(0.95)" fill="#1b1b1b"/>
+  </g>
+</svg>

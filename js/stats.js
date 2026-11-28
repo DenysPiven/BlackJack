@@ -100,5 +100,5 @@
       html += '</tr>';
     }
   }
-  $('grid').innerHTML = html;
+  $('stGrid').innerHTML = html;
 })();

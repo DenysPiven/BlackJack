@@ -304,3 +304,11 @@ table.money small { color: var(--muted); }
 .takeaways { margin: 12px 0 18px; padding-left: 20px; line-height: 1.6; max-width: 68ch; }
 .takeaways li { margin-bottom: 8px; }
 @media (max-width: 560px) { .bar-row, .bar-axis { grid-template-columns: 92px 1fr 56px; gap: 8px; } .bar-name { font-size: 12px; } }
+
+/* ---------- One-page tabs ---------- */
+[data-view][hidden] { display: none !important; }
+[data-view].enter { animation: view-in 0.28s ease both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand img { display: block; transition: transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.brand:hover img { transform: rotate(-6deg) scale(1.06); }
