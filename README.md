@@ -1,4 +1,4 @@
-# Shoe 21
+# Blackjack
 
 A blackjack table in the browser, a best-move advisor that computes exact expected value from the cards left in the shoe, and a simulator that tests strategies over millions of rounds.
 

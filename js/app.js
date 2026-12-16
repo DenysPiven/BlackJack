@@ -1,6 +1,6 @@
 // Hash router: Table, Advisor and Stats live on one page, so switching tabs never reloads the game.
 (() => {
-  const TITLES = { table: 'Shoe 21 — Blackjack Table', advisor: 'Shoe 21 — Best Move Advisor', stats: 'Shoe 21 — Stats' };
+  const TITLES = { table: 'Blackjack Table', advisor: 'Blackjack — Best Move Advisor', stats: 'Blackjack — Stats' };
   let current = null;
 
   function route() {
